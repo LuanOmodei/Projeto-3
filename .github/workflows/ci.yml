@@ -1,0 +1,38 @@
+# Nome do workflow que aparecerá na aba "Actions" do GitHub
+name: CI de Testes do Blog
+
+# Gatilhos: quando o workflow deve rodar
+on:
+  # Roda em todo push para a branch 'main'
+  push:
+    branches: [ main ]
+  # Roda em toda pull request para a branch 'main'
+  pull_request:
+    branches: [ main ]
+
+# Tarefas (jobs) que o workflow executará
+jobs:
+  # Nome do job (pode ser qualquer nome)
+  build-and-test:
+    # Máquina virtual onde o job vai rodar (Ubuntu é o padrão e recomendado)
+    runs-on: ubuntu-latest
+
+    # Passos (steps) do job
+    steps:
+      # 1. Clona o seu repositório para a máquina virtual
+      - name: Checkout do código
+        uses: actions/checkout@v3
+
+      # 2. Configura a versão do Node.js que queremos usar
+      - name: Setup do Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18' # Usa a mesma versão do Dockerfile
+
+      # 3. Instala as dependências do projeto
+      - name: Instalação de dependências
+        run: npm install
+
+      # 4. Roda os testes
+      - name: Execução dos testes
+        run: npm test
